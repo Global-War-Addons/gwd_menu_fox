@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<w>
+  <image x="0" y="0" width="1" height="1" stretch="1"/>
+  <btn_credits x="42.24" y="599.8933" width="160.64" height="88.7467">
+    <label x="28.8" y="5.12" width="128" height="81.92"><text font="dossier_gwd_menu_fox_patrol_label" r="255" g="246" b="232" align="c" vert_align="c" complex_mode="0">st_gwd_menu_fox_war</text></label>
+  </btn_credits>
+  <btn_load x="202.88" y="599.8933" width="140.16" height="88.7467">
+    <label x="28.8" y="5.12" width="107.52" height="81.92"><text font="dossier_gwd_menu_fox_patrol_label" r="255" g="246" b="232" align="c" vert_align="c" complex_mode="0">st_gwd_menu_fox_load</text></label>
+  </btn_load>
+  <btn_faction_editor x="343.04" y="599.8933" width="206.72" height="88.7467">
+    <label x="28.8" y="5.12" width="174.08" height="81.92"><text font="dossier_gwd_menu_fox_patrol_label" r="255" g="246" b="232" align="c" vert_align="c" complex_mode="0">st_gwd_menu_fox_factions</text></label>
+  </btn_faction_editor>
+  <btn_achievements x="549.76" y="599.8933" width="170.24" height="88.7467">
+    <label x="28.8" y="5.12" width="137.6" height="81.92"><text font="dossier_gwd_menu_fox_patrol_label" r="255" g="246" b="232" align="c" vert_align="c" complex_mode="0">st_gwd_menu_fox_medal</text></label>
+  </btn_achievements>
+  <btn_options x="720" y="599.8933" width="136.96" height="88.7467">
+    <label x="28.8" y="5.12" width="104.32" height="81.92"><text font="dossier_gwd_menu_fox_patrol_label" r="255" g="246" b="232" align="c" vert_align="c" complex_mode="0">st_gwd_menu_fox_options</text></label>
+  </btn_options>
+  <btn_quit x="856.96" y="599.8933" width="124.8" height="88.7467">
+    <label x="28.8" y="5.12" width="92.16" height="81.92"><text font="dossier_gwd_menu_fox_patrol_label" r="255" g="246" b="232" align="c" vert_align="c" complex_mode="0">st_gwd_menu_fox_exit</text></label>
+  </btn_quit>
+</w>

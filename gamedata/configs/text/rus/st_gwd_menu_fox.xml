@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<string_table>
+  <string id="st_gwd_menu_fox_amber_name"><text>Рыжая высота</text></string>
+  <string id="st_gwd_menu_fox_amber_desc"><text>Закат над Припятью. Над колесом обозрения кружат птицы, в лучах солнца летит пыль.</text></string>
+  <string id="st_gwd_menu_fox_patrol_name"><text>Напарники</text></string>
+  <string id="st_gwd_menu_fox_patrol_desc"><text>Двое на Кордоне. Берёзовые листья летят над дорогой, в небе мерцает разлом.</text></string>
+  <string id="st_gwd_menu_fox_snow_name"><text>Белый шум</text></string>
+  <string id="st_gwd_menu_fox_snow_desc"><text>Снег у «Дуги». В морозном воздухе виден пар, по дороге бегут разряды.</text></string>
+  <string id="st_gwd_menu_fox_fire_name"><text>Уголёк</text></string>
+  <string id="st_gwd_menu_fox_fire_desc"><text>Ночной привал у костра. Над кружкой поднимается пар, на пушистом хвосте дремлет кот.</text></string>
+  <string id="st_gwd_menu_fox_radio_name"><text>Ночная частота</text></string>
+  <string id="st_gwd_menu_fox_radio_desc"><text>Подземная радиорубка. На осциллографе дрожит сигнал, над пультом мигает аварийная лампа.</text></string>
+  <string id="st_gwd_menu_fox_road_name"><text>Сквозь грозу</text></string>
+  <string id="st_gwd_menu_fox_road_desc"><text>Гроза над трассой. Капли стекают по стеклу, молния на миг освещает салон.</text></string>
+  <string id="st_gwd_menu_fox_rus"><text>RU</text></string>
+  <string id="st_gwd_menu_fox_eng"><text>EN</text></string>
+  <string id="st_gwd_menu_fox_war"><text>Новая война</text></string>
+  <string id="st_gwd_menu_fox_caps_war"><text>НОВАЯ ВОЙНА</text></string>
+  <string id="st_gwd_menu_fox_num0"><text>01</text></string>
+  <string id="st_gwd_menu_fox_load"><text>Загрузить</text></string>
+  <string id="st_gwd_menu_fox_caps_load"><text>ЗАГРУЗИТЬ</text></string>
+  <string id="st_gwd_menu_fox_num1"><text>02</text></string>
+  <string id="st_gwd_menu_fox_factions"><text>Редактор фракций</text></string>
+  <string id="st_gwd_menu_fox_caps_factions"><text>РЕДАКТОР ФРАКЦИЙ</text></string>
+  <string id="st_gwd_menu_fox_num2"><text>03</text></string>
+  <string id="st_gwd_menu_fox_medal"><text>Достижения</text></string>
+  <string id="st_gwd_menu_fox_caps_medal"><text>ДОСТИЖЕНИЯ</text></string>
+  <string id="st_gwd_menu_fox_num3"><text>04</text></string>
+  <string id="st_gwd_menu_fox_options"><text>Опции</text></string>
+  <string id="st_gwd_menu_fox_caps_options"><text>ОПЦИИ</text></string>
+  <string id="st_gwd_menu_fox_num4"><text>05</text></string>
+  <string id="st_gwd_menu_fox_exit"><text>Выход</text></string>
+  <string id="st_gwd_menu_fox_caps_exit"><text>ВЫХОД</text></string>
+  <string id="st_gwd_menu_fox_num5"><text>06</text></string>
+</string_table>

@@ -1,0 +1,218 @@
+skin = {
+  key = "road",
+  file = "gwd_menu_fox_road.xml",
+  back = "ui\\gwd_menu_fox_road\\scene",
+  shade = "ui\\gwd_menu_fox_road\\shade",
+  fx = "ui\\gwd_menu_fox_road\\motion",
+  art = "ui\\gwd_menu_fox_road\\actions",
+  brand = true,
+  badge = {60, 57, 289, 124},
+  anchor = {0.79, 0.3},
+  edge = -1,
+  ink = {255, 246, 232},
+  hot = {255, 181, 77},
+  accent = {255, 181, 77},
+  column = 875,
+  rail = false,
+  numbers = false,
+  w = 227,
+  h = 89
+}
+
+-- Fixed pool of CUIStatics. Each node uses the active provider's atlas for its entire life.
+local sprites = {glow={{622, 2, 96, 96}}, dot={{840, 2, 24, 24}}, smoke={{722, 2, 96, 96}}, white={{432, 180, 4, 4}}, shower={{522, 2, 96, 110}}, bead={{822, 2, 14, 54}}, lightning={{2, 2, 144, 174}, {150, 2, 144, 174}, {298, 2, 144, 174}}, charm={{446, 2, 72, 116}}, wiper={{2, 180, 426, 24}}}
+local sin, cos, pi, exp = math.sin, math.cos, math.pi, math.exp
+local min, max, floor, abs = math.min, math.max, math.floor, math.abs
+local function wave(t) return 0.5 + 0.5*sin(t) end
+local function frac(t) return t-floor(t) end
+local function seed(i) return frac(sin(72.19*i+5.23)*1987) end
+
+function mount(menu, draw, skin, ox, oy)
+  local layer, r = menu.gw_background.layer, menu.gw_background.texture_rect
+  local sx, sy, x0, y0 = draw.sx, draw.sy, ox, oy
+  if not skin.fit then
+    -- Map artwork coordinates through exactly the same cover crop as the background.
+    local height = menu.gw_background.control:GetHeight()
+    local width = menu.gw_background.control:GetWidth()
+    local pos = menu.gw_background.control:GetWndPos()
+    sx, sy = width*1672/(1600*(r[3]-r[1])), height*941/(900*(r[4]-r[2]))
+    x0, y0 = pos.x-width*r[1]/(r[3]-r[1]), pos.y-height*r[2]/(r[4]-r[2])
+  end
+  local serial = 0
+  local function spawn(id, parent, root)
+    local frames = sprites[id]
+    local f = frames[1]
+    serial = serial+1
+    local node = draw:image_region("fx"..serial, skin.fx, f[1], f[2], f[3], f[4], 0, 0, 1, 1, parent or layer)
+    node:Show(false)
+    local ax, ay, bx, by = sx, sy, x0, y0
+    if parent then
+      ax, ay = draw.sx, draw.sy
+      bx, by = root and ox or 0, root and oy or 0
+    end
+    local visible, lastFrame, tint, px, py, pw, ph = false, 1
+    return function(x,y,w,h,alpha,frame,red,green,blue)
+      if not x or alpha < 0.004 then
+        if visible then node:Show(false) end
+        visible = false
+        return
+      end
+      if not visible then node:Show(true) end
+      visible = true
+      local index = frame and floor(frame)%#frames+1 or 1
+      if index ~= lastFrame then
+        local cut = frames[index]
+        addons.ui.atlas.rect(node,cut[1],cut[2],cut[1]+cut[3],cut[2]+cut[4])
+        lastFrame = index
+      end
+      local color = GetARGB(min(255,floor(alpha*255+0.5)),red or 255,green or 255,blue or 255)
+      if tint ~= color then node:SetTextureColor(color) tint = color end
+      local left, top = bx+(x-w*0.5)*ax, by+(y-h*0.5)*ay
+      if left ~= px or top ~= py then node:SetWndPos(left,top) px,py = left,top end
+      if w ~= pw or h ~= ph then node:SetWndSize(w*ax,h*ay) pw,ph = w,h end
+    end
+  end
+  local function group(id,n)
+    local pool = {}
+    for i=1,n do pool[i]=spawn(id) end
+    return pool
+  end
+  local tiles = menu.tiles
+  local anim = addons.ui.anim
+  local start = anim.now()
+  local u = {hit=-10000, at=-10000, changed=-10000}
+  local next_scene = 0
+  local sky,flash,bolt,lamps=spawn("glow"),spawn("glow"),spawn("lightning"),group("glow",5)
+  local shower,drops=group("shower",19),group("bead",36)
+  local function rotating(id)
+    local f=sprites[id][1]
+    local node=draw:static(id,"sweep",layer)
+    addons.ui.atlas.use(node,skin.fx,draw.theme.texture_size)
+    node:SetStretchTexture(true)
+    addons.ui.atlas.rect(node,f[1],f[2],f[1]+f[3],f[2]+f[4])
+    return function(x,y,w,h,angle)
+      node:SetWndSize(w*sx,h*sy)
+      node:SetWndPos(x0+(x-w*.5)*sx,y0+(y-h*.5)*sy)
+      node:SetHeading(angle)
+    end
+  end
+  local wiper=rotating("wiper")
+  local chain=rotating("white")
+  local charm=spawn("charm")
+  local function scene(t,age)
+    local cycle=(t+5.25)%8.4
+    local lightning=exp(-cycle*10)+.67*exp(-abs(cycle-.31)*22)+.38*exp(-abs(cycle-.53)*24)
+    sky(297,236,714,575,.72*lightning,nil,162,200,255)
+    flash(813,447,2100,1460,.28*lightning,nil,172,212,255)
+    bolt(300,259,133,164,lightning*1.7,floor(cycle*5))
+    lamps[1](855,242,179,172,.21+.08*wave(t*4),nil,255,133,25)
+    lamps[2](414,519,103,133,.18+.14*wave(t*4),nil,255,144,51)
+    lamps[3](1005,64,351,230,.12+.12*wave(3*t),nil,255,141,42)
+    lamps[4](1170,311,257,201,.24*lightning,nil,152,196,255)
+    lamps[5](698,198,116,82,.31*wave(1.7*t),nil,255,148,55)
+    local sweep=min(1,((t+.6)%3.85)/2.14)
+    local angle=.31+1.23*sin(sweep*pi)^2
+    local ax,ay=39,652
+    for i,node in ipairs(shower) do
+      local p=frac(t*(1.27+.38*seed(i))+seed(i+7))
+      local x=70+seed(i+54)*814
+      local start=x>490 and 298 or 95
+      node(x-96*p,start+p*(x>490 and 113 or 374),123,136,.52*sin(pi*p))
+    end
+    for i,node in ipairs(drops) do
+      local p=frac(t*(.21+.53*seed(i))+seed(i+21))
+      local x=27+seed(i+43)*517-50*p
+      local y=70+374*seed(i+3)+135*p*p
+      local a=math.atan2(ay-y,x-ax)
+      local gap=abs(a-angle)
+      local alpha=.85*sin(pi*p)
+      if (x-ax)^2+(y-ay)^2<425^2 then alpha=alpha*min(1,gap*1.6) end
+      node(x,y,5+4*seed(i),13+24*p,alpha)
+    end
+    wiper(ax+207*cos(angle),ay-207*sin(angle),426,24,angle)
+    -- A damped impulse on click supplements the gentle cabin sway.
+    local theta=.106*sin(3.12*t)+.029*sin(5.2*t)+.25*exp(-2.2*age)*sin(9*age)
+    local dx,dy=76*sin(theta),76*cos(theta)
+    chain(639+dx*.5,225+dy*.5,3.4,76,theta)
+    charm(639+dx,225+dy-23,72,116,1)
+  end
+  -- Animate the graphics and caption inside each stationary hit box.
+  local accents,starts={},{}
+  for i,tile in ipairs(tiles) do
+    accents[i]=spawn("glow",tile.button)
+    starts[i]=tile.label:GetWndPos()
+  end
+  local function buttons(now,t,age)
+    for i,tile in ipairs(tiles) do
+      local f,p=tile.hover or 0,tile.press or 0
+      local w=skin.widths and skin.widths[i] or skin.w
+      local dx,dy,x,y,width,height=0,0,w-32,skin.h*.5,66,48
+      if skin.key=="amber" then
+        dx=6*f-4*p
+        x=46+(w-90)*min(1,(now-u.changed)/450)
+      elseif skin.key=="patrol" then
+        x,y=w*(tile.compact and .44 or .5),12
+        width,height=118,29
+        dy=-3*f
+      elseif skin.key=="snow" then
+        dx=-8*f+3*p
+        x,y=w-30,35
+      elseif skin.key=="fire" then
+        x,y=skin.w*.5,skin.h*.5
+        width,height=250,61
+        dy=-2*f
+      elseif skin.key=="radio" then
+        x=w-31
+        dx=f*3
+        if tile.numHover~=f then
+          tile.number:TextControl():SetTextColor(addons.ui.theme.color(f>.5 and skin.hot or skin.accent))
+          tile.numHover=f
+        end
+      else
+        dy=-3*f
+        x,y=w-21,16
+      end
+      dy=dy+4*p
+      if tile.dx~=dx or tile.dy~=dy then
+        local sx,sy=dx*draw.sx,dy*draw.sy
+        -- The rail and the right-hand guide are continuous across adjacent buttons.
+        if skin.key~="patrol" and skin.key~="snow" then
+          tile.frame:SetWndPos(sx,sy)
+          tile.focus:SetWndPos(sx,sy)
+        end
+        tile.label:SetWndPos(starts[i].x+sx,starts[i].y+sy)
+        if tile.number then tile.number:SetWndPos(tile.npos.x+sx,tile.npos.y+sy) end
+        tile.dx,tile.dy=dx,dy
+      end
+      local flash=i==u.origin and exp(-age*9) or 0
+      local a=f*(.16+.2*wave(4.5*t))+.58*flash
+      if skin.key=="fire" then a=a*.65 end
+      accents[i](x+dx,y+dy,width,height,a,nil,skin.accent[1],skin.accent[2],skin.accent[3])
+    end
+  end
+
+  local function press(index)
+    local now = anim.now()
+    u.pressed, u.at = index, now
+    if now-u.hit>480 then u.hit, u.origin=now,index end
+    next_scene = 0
+  end
+  local function update()
+    local now = anim.now()
+    local focus
+    for i=1,#tiles do
+      if tiles[i].focused and tiles[i].enabled then focus=i break end
+    end
+    if u.focus ~= focus then
+      u.focus = focus
+      if focus then u.changed = now end
+    end
+    local t, age = (now-start)/1000, (now-u.hit)/1000
+    buttons(now,t,age)
+    if now >= next_scene then
+      next_scene = now + 14
+      scene(t,age)
+    end
+  end
+  return {update=update,press=press}
+end

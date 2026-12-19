@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<w>
+  <image x="0" y="0" width="1" height="1" stretch="1"/>
+  <btn_credits x="759.04" y="243.2" width="229.76" height="51.2">
+    <label x="48" y="0" width="170.24" height="51.2"><text font="dossier_gwd_menu_fox_radio_label" r="221" g="245" b="249" align="l" vert_align="c" complex_mode="0">st_gwd_menu_fox_caps_war</text></label>
+    <number x="2.56" y="0" width="33.28" height="51.2"><text font="dossier_gw_ls11_mono16" r="84" g="246" b="238" align="c" vert_align="c" complex_mode="0">st_gwd_menu_fox_num0</text></number>
+  </btn_credits>
+  <btn_load x="759.04" y="296.1067" width="229.76" height="51.2">
+    <label x="48" y="0" width="170.24" height="51.2"><text font="dossier_gwd_menu_fox_radio_label" r="221" g="245" b="249" align="l" vert_align="c" complex_mode="0">st_gwd_menu_fox_caps_load</text></label>
+    <number x="2.56" y="0" width="33.28" height="51.2"><text font="dossier_gw_ls11_mono16" r="84" g="246" b="238" align="c" vert_align="c" complex_mode="0">st_gwd_menu_fox_num1</text></number>
+  </btn_load>
+  <btn_faction_editor x="759.04" y="349.0133" width="229.76" height="51.2">
+    <label x="48" y="0" width="170.24" height="51.2"><text font="dossier_gwd_menu_fox_radio_label" r="221" g="245" b="249" align="l" vert_align="c" complex_mode="0">st_gwd_menu_fox_caps_factions</text></label>
+    <number x="2.56" y="0" width="33.28" height="51.2"><text font="dossier_gw_ls11_mono16" r="84" g="246" b="238" align="c" vert_align="c" complex_mode="0">st_gwd_menu_fox_num2</text></number>
+  </btn_faction_editor>
+  <btn_achievements x="759.04" y="401.92" width="229.76" height="51.2">
+    <label x="48" y="0" width="170.24" height="51.2"><text font="dossier_gwd_menu_fox_radio_label" r="221" g="245" b="249" align="l" vert_align="c" complex_mode="0">st_gwd_menu_fox_caps_medal</text></label>
+    <number x="2.56" y="0" width="33.28" height="51.2"><text font="dossier_gw_ls11_mono16" r="84" g="246" b="238" align="c" vert_align="c" complex_mode="0">st_gwd_menu_fox_num3</text></number>
+  </btn_achievements>
+  <btn_options x="759.04" y="454.8267" width="229.76" height="51.2">
+    <label x="48" y="0" width="170.24" height="51.2"><text font="dossier_gwd_menu_fox_radio_label" r="221" g="245" b="249" align="l" vert_align="c" complex_mode="0">st_gwd_menu_fox_caps_options</text></label>
+    <number x="2.56" y="0" width="33.28" height="51.2"><text font="dossier_gw_ls11_mono16" r="84" g="246" b="238" align="c" vert_align="c" complex_mode="0">st_gwd_menu_fox_num4</text></number>
+  </btn_options>
+  <btn_quit x="759.04" y="523.0933" width="229.76" height="51.2">
+    <label x="48" y="0" width="170.24" height="51.2"><text font="dossier_gwd_menu_fox_radio_label" r="221" g="245" b="249" align="l" vert_align="c" complex_mode="0">st_gwd_menu_fox_caps_exit</text></label>
+    <number x="2.56" y="0" width="33.28" height="51.2"><text font="dossier_gw_ls11_mono16" r="84" g="246" b="238" align="c" vert_align="c" complex_mode="0">st_gwd_menu_fox_num5</text></number>
+  </btn_quit>
+</w>

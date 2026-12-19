@@ -1,0 +1,21 @@
+-- A variant ID differs from the addon owner. Resolve only the mounted module.
+local providers = {
+  ["gwd_menu_fox"] = function() return gwd_menu_fox_amber end,
+  ["gwd_menu_fox__patrol"] = function() return gwd_menu_fox_patrol end,
+  ["gwd_menu_fox__snow"] = function() return gwd_menu_fox_snow end,
+  ["gwd_menu_fox__fire"] = function() return gwd_menu_fox_fire end,
+  ["gwd_menu_fox__radio"] = function() return gwd_menu_fox_radio end,
+  ["gwd_menu_fox__road"] = function() return gwd_menu_fox_road end
+}
+
+function on_load(ctx)
+  local get = providers[addons.slot_active("ui.main_menu")]
+  if get then
+    local active = get()
+    gwd_menu_fox_view.install(active.skin, active)
+  end
+end
+
+function on_unload(ctx)
+  addons.unhook_owner(ctx.id)
+end

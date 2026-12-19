@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<string_table>
+  <string id="st_gwd_menu_fox_amber_name"><text>Copper Skyline</text></string>
+  <string id="st_gwd_menu_fox_amber_desc"><text>Sunset over Pripyat. Birds circle above the Ferris wheel as dust drifts through the light.</text></string>
+  <string id="st_gwd_menu_fox_patrol_name"><text>Partners</text></string>
+  <string id="st_gwd_menu_fox_patrol_desc"><text>Two scouts in the Cordon. Birch leaves blow over the road beneath a shimmering rift.</text></string>
+  <string id="st_gwd_menu_fox_snow_name"><text>White Noise</text></string>
+  <string id="st_gwd_menu_fox_snow_desc"><text>Snow at the Duga radar. Breath fogs the air as electric arcs race down the road.</text></string>
+  <string id="st_gwd_menu_fox_fire_name"><text>Ember</text></string>
+  <string id="st_gwd_menu_fox_fire_desc"><text>A night by the fire. Steam rises from a tin mug and a tabby sleeps on a fluffy tail.</text></string>
+  <string id="st_gwd_menu_fox_radio_name"><text>Night Frequency</text></string>
+  <string id="st_gwd_menu_fox_radio_desc"><text>An underground radio room. The signal flickers on the scope as an emergency lamp pulses overhead.</text></string>
+  <string id="st_gwd_menu_fox_road_name"><text>Through the Storm</text></string>
+  <string id="st_gwd_menu_fox_road_desc"><text>A storm on the highway. Rain runs down the windshield and lightning illuminates the cabin.</text></string>
+  <string id="st_gwd_menu_fox_rus"><text>RU</text></string>
+  <string id="st_gwd_menu_fox_eng"><text>EN</text></string>
+  <string id="st_gwd_menu_fox_war"><text>New War</text></string>
+  <string id="st_gwd_menu_fox_caps_war"><text>NEW WAR</text></string>
+  <string id="st_gwd_menu_fox_num0"><text>01</text></string>
+  <string id="st_gwd_menu_fox_load"><text>Load</text></string>
+  <string id="st_gwd_menu_fox_caps_load"><text>LOAD</text></string>
+  <string id="st_gwd_menu_fox_num1"><text>02</text></string>
+  <string id="st_gwd_menu_fox_factions"><text>Faction Editor</text></string>
+  <string id="st_gwd_menu_fox_caps_factions"><text>FACTION EDITOR</text></string>
+  <string id="st_gwd_menu_fox_num2"><text>03</text></string>
+  <string id="st_gwd_menu_fox_medal"><text>Achievements</text></string>
+  <string id="st_gwd_menu_fox_caps_medal"><text>ACHIEVEMENTS</text></string>
+  <string id="st_gwd_menu_fox_num3"><text>04</text></string>
+  <string id="st_gwd_menu_fox_options"><text>Options</text></string>
+  <string id="st_gwd_menu_fox_caps_options"><text>OPTIONS</text></string>
+  <string id="st_gwd_menu_fox_num4"><text>05</text></string>
+  <string id="st_gwd_menu_fox_exit"><text>Exit</text></string>
+  <string id="st_gwd_menu_fox_caps_exit"><text>EXIT</text></string>
+  <string id="st_gwd_menu_fox_num5"><text>06</text></string>
+</string_table>
