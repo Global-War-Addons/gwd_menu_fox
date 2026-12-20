@@ -8,3 +8,9 @@ Six animated main menus featuring a fox scout. Choose your favorite scene in App
 - **Through the Storm** — A storm on the highway. Rain runs down the windshield and lightning illuminates the cabin.
 
 Select a theme in **Options → Appearance → Main menu** and press **Apply**. To restore the original menu, choose the standard option. The six entries require a game build with slot variant support. Saves are unaffected.
+
+## Loading screen
+
+The fox scout checks her map above the rail yard.
+
+To use both screens, select this addon under **Main menu** and **Loading screen** in **Options → Appearance**, then press **Apply**. The loading screen requires a Global War build with `gw_loading_screen.xml` support.

@@ -1,0 +1,32 @@
+<w>
+  <layer x="0" y="0" width="1024" height="768" stretch="1">
+    <texture r="255" g="255" b="255">ui\gwd_loading_fox\scene</texture>
+  </layer>
+  <layer x="142" y="84" width="138" height="102" stretch="1" pulse_ms="4200">
+    <texture r="255" g="255" b="255">ui\gwd_loading_fox\glow</texture>
+  </layer>
+  <layer x="55" y="559" width="365" height="34">
+    <text r="255" g="184" b="96" font="letterica25" align="l" vert_align="c">st_gwd_loading_fox</text>
+  </layer>
+  <layer x="55" y="611" width="319" height="36" bind="level">
+    <text r="243" g="235" b="222" font="letterica25" align="l" vert_align="c" />
+  </layer>
+  <layer x="374" y="611" width="65" height="36" bind="percent">
+    <text r="255" g="184" b="96" font="letterica25" align="r" vert_align="c" />
+  </layer>
+  <layer x="55" y="654" width="384" height="24" stretch="1">
+    <texture r="255" g="255" b="255">ui\gwd_loading_fox\track</texture>
+  </layer>
+  <layer x="55" y="654" width="384" height="24" stretch="1" bind="progress">
+    <texture r="255" g="255" b="255">ui\gwd_loading_fox\fill</texture>
+  </layer>
+  <layer x="55" y="654" width="384" height="24" stretch="1">
+    <texture r="255" g="255" b="255">ui\gwd_loading_fox\bezel</texture>
+  </layer>
+  <layer x="55" y="689" width="384" height="34" when="loading" bind="phase">
+    <text r="243" g="235" b="222" font="letterica18" align="l" vert_align="c" />
+  </layer>
+  <layer x="55" y="689" width="384" height="34" when="ready" pulse_ms="2200">
+    <text r="255" g="184" b="96" font="letterica18" align="l" vert_align="c">st_gwd_loading_fox_ready</text>
+  </layer>
+</w>

@@ -14,3 +14,9 @@ Select a theme in **Options → Appearance → Main menu** and press **Apply**. 
 For manual installation, extract the package to GlobalWar/addons/gwd_menu_fox so that addon.ltx is at the root of that directory.
 
 [Русский](README.md)
+
+## Loading screen
+
+The fox scout checks her map above the rail yard.
+
+To use both screens, select this addon under **Main menu** and **Loading screen** in **Options → Appearance**, then press **Apply**. The loading screen requires a Global War build with `gw_loading_screen.xml` support.

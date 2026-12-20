@@ -1,0 +1,11 @@
+<string_table>
+  <string id="st_gwd_loading_fox">
+    <text>Лисичка в Зоне</text>
+  </string>
+  <string id="st_gwd_loading_fox_desc">
+    <text>Лисичка сверяется с картой над железнодорожной станцией.</text>
+  </string>
+  <string id="st_gwd_loading_fox_ready">
+    <text>Нажмите любую клавишу</text>
+  </string>
+</string_table>

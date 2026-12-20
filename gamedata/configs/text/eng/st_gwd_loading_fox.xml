@@ -1,0 +1,11 @@
+<string_table>
+  <string id="st_gwd_loading_fox">
+    <text>Fox in the Zone</text>
+  </string>
+  <string id="st_gwd_loading_fox_desc">
+    <text>The fox scout checks her map above the rail yard.</text>
+  </string>
+  <string id="st_gwd_loading_fox_ready">
+    <text>Press any key</text>
+  </string>
+</string_table>
